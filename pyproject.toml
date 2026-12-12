@@ -1,0 +1,123 @@
+[project]
+name = "skill-lib"
+version = "0.1.0"
+description = "Agent skills for coding conventions and tools."
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "typing-extensions>=4.13",
+]
+
+[project.scripts]
+skill-lib = "skill_lib.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.13.7,<0.14.0"]
+build-backend = "uv_build"
+
+[tool.ruff.lint]
+select = [
+    "E",
+    "F",
+    "B",
+    "S",
+    "RUF",
+    "N",
+    "W",
+    "I",
+    "T",
+    "PERF",
+    "PIE",
+    "TID",
+    "ASYNC",
+    "RET",
+    "D",
+    "ANN",    # ty does not enforce annotation presence
+    "SIM118",
+    "UP006",
+    "UP007",
+    "UP035",
+    "UP037",
+    "UP045",
+    "UP004",
+    "UP008",
+    "UP010",
+    "UP018",
+    "UP031",
+    "UP032",
+    "I001",
+    "I002",
+]
+
+[tool.ruff.lint.flake8-tidy-imports]
+ban-relative-imports = "all"
+
+[tool.ruff.lint.isort]
+no-sections = false
+case-sensitive = true
+combine-as-imports = true
+force-single-line = false
+force-sort-within-sections = true
+known-first-party = ["skill_lib"]
+section-order = ["future", "standard-library", "third-party", "first-party", "local-folder"]
+lines-after-imports = 2
+split-on-trailing-comma = true
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+ignore-decorators = ["typing.overload"]
+
+[tool.ruff.lint.pycodestyle]
+max-doc-length = 80
+
+[tool.ruff.lint.per-file-ignores]
+"src/tests/**" = ["D", "S101"]
+
+[tool.ty.rules]
+all = "error"
+unsound-assignment = "ignore" # Avoid false positives on `Any` from third-party libraries
+
+[tool.pytest]
+asyncio_mode = "strict"
+asyncio_default_fixture_loop_scope = "function"
+addopts = [
+    "--tb=short",
+    "-n", "auto",
+    "--timeout=60",
+    "--dist=loadfile",
+    "--max-worker-restart=2",
+    "--block-network",
+    "--import-mode=importlib",
+]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+
+[tool.commitizen]
+name = "cz_customize"
+version_provider = "scm"
+tag_format = "$version"
+allowed_prefixes = ["Merge", "Revert"]
+changelog_incremental = true
+update_changelog_on_bump = false
+
+[tool.commitizen.customize]
+schema = "<type>(<scope>): <description>"
+schema_pattern = "^(feat|fix|refactor|perf|test|docs|chore|ci|style|revert)(\\(.+\\))?!?: .{1,72}(\\n|$)"
+bump_pattern = "^(feat|fix|perf|refactor|revert)"
+bump_map = { feat = "MINOR", fix = "PATCH", perf = "PATCH", refactor = "PATCH", revert = "PATCH" }
+info = "Commits must follow Conventional Commits 1.0.0."
+
+[dependency-groups]
+dev = [
+    "commitizen>=4.20.1",
+    "pytest>=9.2.0",
+    "pytest-asyncio>=1.5.0",
+    "pytest-recording>=0.15.0",
+    "pytest-timeout>=2.4.0",
+    "pytest-xdist>=3.9.0",
+    "pyyaml>=6.0.4",
+    "ruff>=0.17.7",
+    "ty>=1.4.0",
+    "types-pyyaml>=6.0.12.20261206",
+]
