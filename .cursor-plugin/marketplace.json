@@ -13,6 +13,11 @@
       "description": "Writing rules and format references for documentation in any language. Covers docstrings, doc comments, READMEs, guides, and CHANGELOGs, with format references for Python strict Google style, Rust rustdoc, TypeScript TSDoc, JavaScript JSDoc, Go doc comments, and README and CHANGELOG structure. Enforces plain-language minimalist prose, direct imperative instructions, active voice, established technical terminology, complete sentences, zero parentheses in prose, no pragmatic adverbs or filler quantifiers, no internal references, and no implementation details in user documents. Use whenever writing, editing, or reviewing docstrings, doc comments, READMEs, guides, or CHANGELOGs."
     },
     {
+      "name": "python-performance-optimization",
+      "source": "skills/python-performance-optimization",
+      "description": "Profile and optimize Python code on Python 3.11 to 3.15. Covers timing and benchmarking, CPU profiling with cProfile, Python 3.15 profiling.sampling, py-spy and line_profiler, memory profiling with tracemalloc and memray, container and caching choices, NumPy, processes, subinterpreters, free-threaded Python, and database and file I/O. Use when Python code is slow, consumes excessive memory, or needs benchmarks, and before making any change for speed."
+    },
+    {
       "name": "python-testing-patterns",
       "source": "skills/python-testing-patterns",
       "description": "Write and run Python tests with pytest 9 on Python 3.13 to 3.15. Covers test layout and naming, assertions, exception and warning checks, fixtures, parametrization, subtests, markers, mocking with unittest.mock, fakes, frozen time, HTTP mocking with respx and pytest-httpx, property-based tests with Hypothesis, SQLAlchemy transaction isolation, coverage, pytest-xdist, and CI. Use when writing, reviewing, or debugging Python tests, setting up a test suite, or fixing slow or flaky tests."
