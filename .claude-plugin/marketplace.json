@@ -15,6 +15,15 @@
       "skills": [
         "./skills/docs-writing"
       ]
+    },
+    {
+      "name": "rust",
+      "description": "Modern Rust coding conventions targeting Rust 1.100 and Edition 2024. Covers Edition 2024 baseline replacements, ownership and memory optimization, error handling with thiserror and anyhow, API and type design, Tokio async safety, performance patterns, Clippy lints, and Cargo.toml release profiles. Use when writing, reviewing, or refactoring Rust code.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/rust"
+      ]
     }
   ]
 }
