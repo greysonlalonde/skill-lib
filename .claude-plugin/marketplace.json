@@ -24,6 +24,15 @@
       "skills": [
         "./skills/rust"
       ]
+    },
+    {
+      "name": "rust-pyo3",
+      "description": "Build Python extension modules from Rust with PyO3 0.30 and maturin 1.16. Covers project layout with uv, declarative modules, functions, exceptions and panics, classes, async with pyo3-async-runtimes, async iterators for streaming, calling Python callbacks from Rust threads, detaching from the interpreter, free-threaded Python, abi3/abi3t/cp314t wheels, stub generation, and CI. Use when writing, reviewing, or building a PyO3 crate, its pyproject.toml or Cargo.toml, or its wheel pipeline.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/rust-pyo3"
+      ]
     }
   ]
 }

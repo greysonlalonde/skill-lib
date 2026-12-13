@@ -16,6 +16,11 @@
       "name": "rust",
       "source": "skills/rust",
       "description": "Modern Rust coding conventions targeting Rust 1.100 and Edition 2024. Covers Edition 2024 baseline replacements, ownership and memory optimization, error handling with thiserror and anyhow, API and type design, Tokio async safety, performance patterns, Clippy lints, and Cargo.toml release profiles. Use when writing, reviewing, or refactoring Rust code."
+    },
+    {
+      "name": "rust-pyo3",
+      "source": "skills/rust-pyo3",
+      "description": "Build Python extension modules from Rust with PyO3 0.30 and maturin 1.16. Covers project layout with uv, declarative modules, functions, exceptions and panics, classes, async with pyo3-async-runtimes, async iterators for streaming, calling Python callbacks from Rust threads, detaching from the interpreter, free-threaded Python, abi3/abi3t/cp314t wheels, stub generation, and CI. Use when writing, reviewing, or building a PyO3 crate, its pyproject.toml or Cargo.toml, or its wheel pipeline."
     }
   ]
 }
