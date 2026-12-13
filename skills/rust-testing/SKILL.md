@@ -1,12 +1,17 @@
+---
+name: rust-testing
+description: "Write and organize Rust unit, integration, async, property-based, doc, and Criterion benchmark tests in Edition 2024. Covers module layout, #[tokio::test], panic tests, RAII cleanup, Edition 2024 env-var safety, mockall, proptest, doctests, and benchmark baselines. Use when writing, reviewing, or debugging Rust tests or benchmarks."
+---
+
 # Rust testing and benchmarking
 
-Structure unit, integration, async, property-based, and benchmark tests cleanly in Edition 2024.
+Structure unit, integration, async, property-based, doc, and benchmark tests cleanly in Edition 2024.
 
 ## Unit and integration test layout
 
-- Place unit tests inside `#[cfg(test)] mod tests { use super::*; }` in the module under test so private items stay accessible and test code is excluded from release builds. Nest submodules for larger suites.
-- Place integration tests as `.rs` files directly under `tests/` to exercise only the public API. Put shared helpers in `tests/common/mod.rs`—imported via `mod common;`—so Cargo does not compile helpers as standalone test binaries.
-- Name tests descriptively using `function_condition_expected_result` or `scenario_expectation`, and structure bodies as `// Arrange`, `// Act`, and `// Assert` using `matches!` for error variants.
+- Place unit tests inside `#[cfg(test)] mod tests { use super::*; }` in the module under test so private items stay accessible and release builds omit test code. Nest submodules for larger suites.
+- Place integration tests as `.rs` files directly under `tests/` to exercise only the public API. Place shared helpers in `tests/common/mod.rs` and import via `mod common;` so Cargo does not compile helpers as standalone test binaries.
+- Name tests descriptively using `function_condition_expected_result` or `scenario_expectation`, and structure bodies with `// Arrange`, `// Act`, and `// Assert` using `matches!` for error variants.
 - Run targeted suites with `cargo test --lib`, `cargo test --test '*'`, and `cargo test --test <file> <pattern>`.
 
 ## Async tests, panics, and fixtures
@@ -20,8 +25,8 @@ Structure unit, integration, async, property-based, and benchmark tests cleanly 
 
 - Define traits at external dependency boundaries to enable mocking.
 - Use `mockall` with `#[cfg_attr(test, mockall::automock)]`, `.expect_<method>()`, `.with(...)`, `.withf(...)`, `.times(...)`, `.returning(...)`, and `mockall::Sequence` for ordered calls.
-- Native `async fn` in traits works with `mockall` for static dispatch, but is not dyn-compatible; add `#[async_trait::async_trait]` below `#[automock]` only when `Box<dyn Trait>` is required.
-- Use `proptest` and `proptest_derive::Arbitrary` to test roundtrips, idempotence, commutativity, associativity, and invariants using `any::<T>()`, regex strategies, `prop::collection::vec`, and `prop_assert!`.
+- Native `async fn` in traits works with `mockall` for static dispatch, though it is not dyn-compatible; place `#[async_trait::async_trait]` below `#[automock]` only when `Box<dyn Trait>` is necessary.
+- Use `proptest` and `proptest_derive::Arbitrary` to verify roundtrips, idempotence, commutativity, associativity, and invariants using `any::<T>()`, regex strategies, `prop::collection::vec`, and `prop_assert!`.
 
 ## Doctests and benchmarks
 
