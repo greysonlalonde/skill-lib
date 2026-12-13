@@ -96,3 +96,12 @@ fn dumps(py: Python<'_>, value: &Bound<'_, PyAny>) -> PyResult<String> {
 - Intern attribute names, method names, and dict keys on hot paths with `intern!(py, "name")`.
 - Check Python types with `value.cast::<PyList>()` instead of `extract`, which constructs a full Python exception on failure.
 - Call `py.check_signals()?` inside long Rust loops so Ctrl-C raises `KeyboardInterrupt`.
+
+## Errors and panics
+
+- Return `PyResult<T>`, constructing errors with `PyValueError::new_err(...)`, `PyTypeError`, or custom `create_exception!` types.
+- Implement `From<MyError> for PyErr` on domain errors so functions can return `Result<T, MyError>` and propagate with `?`.
+- Wrap foreign error types in a newtype with a `From` impl, or translate them with `map_err`.
+- Wrong argument types raise `TypeError` before Rust executes.
+- Rust panics surface as `pyo3_runtime.PanicException`, which subclasses `BaseException` rather than `Exception` and bypasses `except Exception`. Never use panics for expected failures.
+- Never set `panic = "abort"` because a panic terminates the Python interpreter.

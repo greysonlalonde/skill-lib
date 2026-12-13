@@ -4,6 +4,11 @@ Configure PyO3 class options, methods, garbage collection, enums, inheritance, o
 
 ## Options and methods
 
+- Make `#[pyclass]` types `Send + Sync` so Python can share instances across threads.
+- Prefer `#[pyclass(frozen)]` for `&self`-only methods, zero runtime borrow checks, and free-threading safety; store mutable state behind `Mutex` or atomics, and read frozen instances from any thread without a `Python` token via `Py::get()`.
+- Non-frozen classes enforce runtime borrow checks; concurrent `&mut self` access raises `RuntimeError: Already borrowed`.
+- When calling into Python while holding a `std::sync::Mutex`, lock with `lock_py_attached(py)` from `pyo3::sync::MutexExt` to avoid interpreter deadlocks.
+- Define constructors with `#[new]`.
 - Do not declare lifetime or generic parameters on `#[pyclass]` types.
 - Use class options instead of hand-written boilerplate:
 

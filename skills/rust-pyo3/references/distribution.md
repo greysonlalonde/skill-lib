@@ -1,6 +1,34 @@
 # Distribution
 
-Package sdists, build Linux and cross-compiled wheels, configure metadata and SBOMs, and publish with `maturin` 1.16.
+Package sdists, build ABI and cross-compiled wheels, configure metadata and SBOMs, and publish with `maturin` 1.16.
+
+## Wheels and ABIs
+
+With features `abi3`, `abi3t`, and `abi3-py311`, the build interpreter determines the wheel tag:
+
+| Build interpreter | Wheel | Runs on |
+|---|---|---|
+| Python 3.11 to 3.14 | `cp311-abi3` | GIL builds 3.11+ |
+| Python 3.15+ | `cp315-abi3.abi3t` | GIL and free-threaded 3.15+ |
+| Python 3.14t | `cp314-cp314t` | Free-threaded 3.14 only |
+
+Run three builds to cover supported Python versions:
+
+```bash
+uv run maturin build --release -i python3.11 -o dist
+uv run maturin build --release -i python3.14t -o dist
+uv run maturin build --release -i python3.15 -o dist
+```
+
+- Require maturin 1.14+ for `abi3t` wheels.
+- Generate a cross-platform workflow with `maturin generate-ci github > .github/workflows/CI.yml`, which uses `PyO3/maturin-action@v1` for Linux, musllinux, Windows, and macOS and builds `abi3` and `3.14t` wheels; add a `-i python3.15` build for `abi3t`.
+- Configure CI generation in `pyproject.toml` rather than deprecated CLI flags:
+
+```toml
+[tool.maturin.generate-ci.github]
+pytest = true
+trusted-publishing = true
+```
 
 ## Package contents
 

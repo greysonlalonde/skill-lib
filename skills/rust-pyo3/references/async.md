@@ -4,8 +4,19 @@ Configure Tokio runtimes, await Python coroutines from Rust, propagate context v
 
 ## Rust futures to Python awaitables
 
+```rust
+/// Wait on the Tokio runtime and echo text.
+#[pyfunction]
+fn echo_later(py: Python<'_>, text: String, delay_ms: u64) -> PyResult<Bound<'_, PyAny>> {
+    pyo3_async_runtimes::tokio::future_into_py(py, async move {
+        tokio::time::sleep(std::time::Duration::from_millis(delay_ms)).await;
+        Ok(text)
+    })
+}
+```
+
 - Futures run on Tokio worker threads detached from the interpreter; call `Python::attach` inside them before touching Python objects.
-- Require `Send + 'static` futures returning `PyResult<T>`.
+- Require `Send + 'static` futures returning `PyResult<T>`; clone needed fields out of `&self` before `async move`.
 - **Call `future_into_py` inside a running asyncio event loop**; synchronous calls raise `RuntimeError: no running event loop`.
 - `future_into_py` returns an `asyncio.Future` that begins executing immediately, before Python awaits it.
 
