@@ -44,6 +44,15 @@
       ]
     },
     {
+      "name": "python-type-safety",
+      "description": "Static typing for Python, from everyday annotations to library-grade APIs. Covers PEP 695 generics, Protocols, ParamSpec and Concatenate for signature-preserving decorators, @overload, TypeIs and TypeGuard narrowing, TypedDict and Unpack for typed **kwargs, discriminated unions with exhaustiveness checks, variance, Self, type tests with assert_type, ty suppressions, and .pyi stubs for native PyO3 and maturin modules. Use when adding or reviewing type annotations, designing public Python APIs, typing decorators or higher-order helpers, defining structural interfaces, fixing type checker errors, or writing stubs.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/python-type-safety"
+      ]
+    },
+    {
       "name": "rust",
       "description": "Modern Rust coding conventions targeting Rust 1.100 and Edition 2024. Covers Edition 2024 baseline replacements, ownership and memory optimization, error handling with thiserror and anyhow, API and type design, Tokio async safety, performance patterns, Clippy lints, and Cargo.toml release profiles. Use when writing, reviewing, or refactoring Rust code.",
       "source": "./",
