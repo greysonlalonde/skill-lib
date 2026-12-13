@@ -11,6 +11,7 @@ agent skills for code conventions, docs, language-specific workflows.
 | [python-anti-patterns](skills/python-anti-patterns/SKILL.md) | Runtime traps, naming, errors, logging, security, design |
 | [python-async-patterns](skills/python-async-patterns/SKILL.md) | Concurrency, timeouts, cancellation, queues, async testing |
 | [python-performance-optimization](skills/python-performance-optimization/SKILL.md) | Benchmarking, profiling, containers, NumPy, parallelism, I/O |
+| [python-project-setup](skills/python-project-setup/SKILL.md) | `pyproject.toml` baseline for uv, ruff, ty, pytest 9, commitizen |
 | [python-testing-patterns](skills/python-testing-patterns/SKILL.md) | Pytest layouts, fixtures, mocking, Hypothesis, CI |
 | [python-type-safety](skills/python-type-safety/SKILL.md) | PEP 695 generics, protocols, decorators, overloads, narrowing, `.pyi` stubs |
 | [rust](skills/rust/SKILL.md) | Rust 1.100 + 2024 idioms, ownership, error handling, Tokio, Clippy |

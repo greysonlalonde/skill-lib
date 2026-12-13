@@ -44,6 +44,15 @@
       ]
     },
     {
+      "name": "python-project-setup",
+      "description": "Standard pyproject.toml configuration and dev dependencies for Python projects using uv, ruff, ty, pytest 9, and commitizen. Use when creating a new Python project, bootstrapping a repository, or configuring pyproject.toml for linting, type checking, testing, or commit checks.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/python-project-setup"
+      ]
+    },
+    {
       "name": "python-testing-patterns",
       "description": "Write and run Python tests with pytest 9 on Python 3.13 to 3.15. Covers test layout and naming, assertions, exception and warning checks, fixtures, parametrization, subtests, markers, mocking with unittest.mock, fakes, frozen time, HTTP mocking with respx and pytest-httpx, property-based tests with Hypothesis, SQLAlchemy transaction isolation, coverage, pytest-xdist, and CI. Use when writing, reviewing, or debugging Python tests, setting up a test suite, or fixing slow or flaky tests.",
       "source": "./",
