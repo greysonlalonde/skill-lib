@@ -13,6 +13,11 @@
       "description": "Writing rules and format references for documentation in any language. Covers docstrings, doc comments, READMEs, guides, and CHANGELOGs, with format references for Python strict Google style, Rust rustdoc, TypeScript TSDoc, JavaScript JSDoc, Go doc comments, and README and CHANGELOG structure. Enforces plain-language minimalist prose, direct imperative instructions, active voice, established technical terminology, complete sentences, zero parentheses in prose, no pragmatic adverbs or filler quantifiers, no internal references, and no implementation details in user documents. Use whenever writing, editing, or reviewing docstrings, doc comments, READMEs, guides, or CHANGELOGs."
     },
     {
+      "name": "git-conventions",
+      "source": "skills/git-conventions",
+      "description": "Git conventions for branches, commit messages, and pull request titles. Covers branch naming and lifecycle, Conventional Commits 1.0.0 types and version bumps, scopes, breaking changes, lowercase subjects of at most 72 characters, imperative mood, bodies, footers, and checking messages with commitizen. Use whenever creating or naming a branch, writing, editing, or reviewing a commit message or pull request title, or choosing a commit type."
+    },
+    {
       "name": "python-anti-patterns",
       "source": "skills/python-anti-patterns",
       "description": "Common Python anti-patterns covering runtime traps, naming mistakes, error handling, logging, resource leaks, security vulnerabilities, and fragile design. Use when writing, editing, or reviewing Python code to prevent subtle bugs, swallowed exceptions, injection flaws, and hidden global state."
