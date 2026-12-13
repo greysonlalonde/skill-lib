@@ -75,6 +75,7 @@ Keep standard documentation formats for the language in use and apply these word
 | Task | File |
 |---|---|
 | Python docstrings | [references/python.md](references/python.md) |
+| Rust doc comments | [references/rust.md](references/rust.md) |
 | READMEs or CHANGELOGs | [references/project-docs.md](references/project-docs.md) |
 
 ## Review checklist
