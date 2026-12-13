@@ -57,7 +57,7 @@ Parameter names in protocols are part of the contract. A callback defined as `(t
 
 ## Design rules
 
-- **Declare read-only members as `@property`.** A plain `name: str` member declares a writable attribute, making the member invariant and rejecting properties or `Final` attributes. A `@property` member accepts class attributes, instance attributes, and properties.
+- **Declare read-only members as `@property`.** Plain `name: str` members require writable attributes and are invariant.
 - **Match full method signatures:** parameter kinds, keyword-only markers, defaults, types, and parameter names. `ty` rejects `complete(self, text)` against `complete(self, prompt)`. Mark parameters positional-only with `/` when names should not be part of the API.
 - **Keep protocols small.** Require only the one or two methods a function calls rather than a full client interface. Compose protocols by inheriting from them and re-listing `Protocol`, as in `class ReadWrite(Reader, Writer, Protocol): ...`. Omitting `Protocol` creates a regular class instead.
 - **Write generic protocols with PEP 695 syntax.** Checkers infer variance from member usage.

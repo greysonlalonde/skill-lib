@@ -1,6 +1,6 @@
 ---
 name: python-type-safety
-description: Static typing for Python, from everyday annotations to library-grade APIs. Covers PEP 695 generics, Protocols, ParamSpec and Concatenate for signature-preserving decorators, @overload, TypeIs and TypeGuard narrowing, TypedDict and Unpack for typed **kwargs, discriminated unions with exhaustiveness checks, variance, Self, type tests with assert_type, ty suppressions, and .pyi stubs for native PyO3 and maturin modules. Use when adding or reviewing type annotations, designing public Python APIs, typing decorators or higher-order helpers, defining structural interfaces, fixing type checker errors, or writing stubs.
+description: Static typing for Python, from everyday annotations to library-grade APIs. Covers PEP 695 generics, Protocols, ParamSpec and Concatenate for signature-preserving decorators, @overload, TypeIs and TypeGuard narrowing, TypedDict and Unpack for typed **kwargs, discriminated unions with exhaustiveness checks, variance, Self, and type tests with assert_type. Use when adding or reviewing type annotations, designing public Python APIs, typing decorators or higher-order helpers, defining structural interfaces, or fixing type checker errors.
 ---
 
 # Python type safety
@@ -30,21 +30,18 @@ Supported Python releases are 3.11+. On a 3.11 floor, write module-level `TypeVa
 3. **Preserve signatures in decorators.** Use `ParamSpec` so wrapped functions keep their parameter and return types. Typing a decorator with `Callable[..., Any]` erases caller types.
 4. **Use overloads instead of union return types** when argument types or literal values determine the result type. Returning `str | None` forces callers to narrow unconditionally.
 5. **Ship a PEP 561 `py.typed` marker** inside the package directory so type checkers read annotations from installed wheels.
-6. **Test types alongside behavior.** Assert inferred types with `assert_type` and verify rejected calls with rule-specific ignore comments in CI.
+6. **Test types alongside behavior.** Assert inferred types with `assert_type` in CI.
 
 ## Common mistakes
 
 | Mistake | Fix |
 |---|---|
 | `Callable[..., Any]` on a decorator | Use `ParamSpec`: `Callable[P, R]` |
-| `def f(xs: list[Base])` | Accept `Sequence[Base]` or `Iterable[Base]` |
 | `-> Any` for a complex return type | Use overloads, a generic, or `object` |
 | Repeated `isinstance` checks across modules | Extract a `TypeIs` helper |
 | `**kwargs: Any` | Use `**kwargs: Unpack[SomeTypedDict]` |
 | `cast(...)` to silence checker errors | Fix the signature, or comment why the cast is sound |
-| Expecting a frozen generic dataclass to be covariant | On Python 3.13+ dataclasses are invariant; use a class with read-only properties |
 | `Any` when meaning an arbitrary value | Use `object` |
-| Bare or mypy-style `# type: ignore` | Use `# ty: ignore[rule]` with the exact rule name |
 
 ## References
 
@@ -53,10 +50,9 @@ Read the reference file matching the task.
 | Topic | File |
 |---|---|
 | PEP 695 generics, variance, Python 3.11 syntax, defaults, `TypeVarTuple`, `type[T]`, `TypeForm` | [references/generics.md](references/generics.md) |
-| `ParamSpec`, decorator factories, `Concatenate`, sync and async decorators, async helpers | [references/decorators.md](references/decorators.md) |
+| `ParamSpec`, decorator factories, `Concatenate`, sync and async decorators | [references/decorators.md](references/decorators.md) |
 | Structural interfaces, callback protocols, design rules, standard protocols, factories | [references/protocols.md](references/protocols.md) |
 | `@overload`, `TypeIs` vs `TypeGuard`, `Self`, `@override` | [references/signatures-and-narrowing.md](references/signatures-and-narrowing.md) |
 | `NewType`, discriminated unions, `Literal`, enums, `TypedDict` options and `Unpack`, sentinels, `Annotated`, `dataclass_transform` | [references/data-modeling.md](references/data-modeling.md) |
 | `@deprecated` for functions, overloads, renamed parameters, classes, aliases, and tests | [references/deprecation.md](references/deprecation.md) |
-| `object` vs `Any`, `cast`, `TYPE_CHECKING`, `Never`, `Final`, `ClassVar`, `@final`, `assert_type`, `# ty: ignore`, edge cases | [references/strictness.md](references/strictness.md) |
-| `.pyi` stubs and `stubtest` verification for PyO3 and maturin extensions | [references/native-stubs.md](references/native-stubs.md) |
+| `object` vs `Any`, `cast`, `TYPE_CHECKING`, `Never`, `Final`, `ClassVar`, `@final`, `assert_type` | [references/strictness.md](references/strictness.md) |

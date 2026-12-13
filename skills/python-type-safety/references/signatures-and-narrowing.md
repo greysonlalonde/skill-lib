@@ -58,9 +58,7 @@ def is_str_list(xs: list[object]) -> TypeGuard[list[str]]:
 ## `Self` and `@override`
 
 ```python
-from typing import Final, Self, override
-
-DEFAULT_TIMEOUT: Final = 30.0
+from typing import Self, override
 
 
 class Request:

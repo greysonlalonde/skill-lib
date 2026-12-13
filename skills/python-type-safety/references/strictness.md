@@ -1,10 +1,10 @@
 # Strictness, qualifiers, and type testing
 
-Choose between `object` and `Any`, constrain `cast` and `TYPE_CHECKING` imports, annotate unreachable paths and immutability qualifiers, and test static types in CI.
+Choose between `object` and `Any`, constrain `cast` and `TYPE_CHECKING` imports, annotate unreachable paths and immutability qualifiers, and verify inferred types with `assert_type`.
 
 Lines annotated with `# ty: ignore[rule]` demonstrate code that `ty` rejects.
 
-## `object`, `Any`, and `Unknown`
+## `object` and `Any`
 
 ```python
 from typing import Any
@@ -24,7 +24,7 @@ def strict(x: object) -> int:
 - `object` accepts arbitrary values and blocks operations until narrowed. `Any` accepts arbitrary values and disables checking on operations.
 - Use `object` for functions accepting arbitrary values without returning their input type; use a type parameter when the type flows to the return value.
 - `Any` propagates: values read from `Any` become `Any`, disabling static checks for downstream callers.
-- `Unknown` in `ty` output denotes inferred `Any` from missing imports, untyped libraries, or unannotated parameters. Fix the root cause instead of suppressing the error.
+- Under Python's numeric tower exception, `int` satisfies `float`.
 
 ## `cast` and `TYPE_CHECKING`
 
@@ -47,7 +47,7 @@ def total(values: Sequence[int]) -> int:
 ```
 
 - `cast` performs no runtime check. Use it only after prior validation or where the type system cannot express a sound invariant, and document why in a comment.
-- `ty` reports casting a value to its existing type as `redundant-cast`.
+- Type checkers report casting a value to its existing type as a redundant cast.
 - Imports inside `if TYPE_CHECKING:` run only during static analysis to break import cycles or avoid costly runtime imports. Because those names do not exist at runtime, reference them only in annotations.
 - On Python 3.14+, annotations evaluate lazily without quotes. Below 3.14, add `from __future__ import annotations` or quote forward and `TYPE_CHECKING` annotations.
 
@@ -96,9 +96,9 @@ class Token:
 - `@final` forbids subclassing a class or overriding a method.
 - Apply `@final` to classes involved in `isinstance` narrowing so checkers can rule out the class completely in negative branches.
 
-## Testing types and `ty` suppressions
+## Testing types
 
-Place type assertions in the test suite and run `uv run ty check` in CI:
+Place `assert_type` assertions in the test suite and run the type checker over tests in CI:
 
 ```python
 from typing import assert_type
@@ -109,21 +109,5 @@ def test_first_preserves_type() -> None:
     assert_type(first(["a"]), str | None)
 ```
 
-`assert_type` is a runtime no-op that fails static checking when the inferred type differs from the expected type.
-
-Verify expected static errors with rule-specific `# ty: ignore[rule]` comments:
-
-```python
-greet(1)  # ty: ignore[invalid-argument-type]
-```
-
-- Copy the exact rule name from brackets in `ty` diagnostics, such as `error[invalid-argument-type]`.
-- `ty` ignores mypy-style codes such as `# type: ignore[arg-type]`. Bare `# type: ignore` suppresses unrelated errors on the line; disable bare ignores with `respect-type-ignore-comments = false` under `[tool.ty.analysis]`.
-- `ty` reports unused suppressions as `unused-ignore-comment` warnings, and `ty check` exits non-zero on warnings unless callers pass `--exit-zero-on-warning`, catching strictness regressions automatically.
-
-## Rules that surprise
-
-- **Frozen dataclasses are invariant on Python 3.13+.** Dataclasses generate `__replace__` taking fields as parameters, so `Result[Dog]` is not a `Result[Animal]`. Write a plain class with read-only properties for covariant containers.
-- **`Callable` has no `__name__`.** Callable instances might omit `__name__`; use `getattr(fn, "__qualname__", repr(fn))`.
-- **`list[Dog]` is not `list[Animal]`.** Mutable lists allow appending a `Cat`; accept `Sequence[Animal]` instead.
-- **`int` satisfies `float`.** The Python typing specification makes this numeric tower exception.
+- `assert_type` is a runtime no-op that fails static checking when the inferred type differs from the expected type.
+- To verify that invalid calls remain rejected, place a rule-specific checker ignore comment on the bad call so removing the error triggers an unused-ignore failure.
