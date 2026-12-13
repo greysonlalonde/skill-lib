@@ -50,12 +50,32 @@
     {
       "name": "rust",
       "source": "skills/rust",
-      "description": "Modern Rust coding conventions targeting Rust 1.100 and Edition 2024. Covers Edition 2024 baseline replacements, ownership and memory optimization, error handling with thiserror and anyhow, API and type design, Tokio async safety, performance patterns, Clippy lints, and Cargo.toml release profiles. Use when writing, reviewing, or refactoring Rust code."
+      "description": "Modern Rust coding conventions targeting Rust 1.100 and Edition 2024. Covers Edition 2024 baseline replacements, ownership and borrowing, error handling with thiserror and anyhow, idiomatic API design, and common Rust anti-patterns. Use when writing, reviewing, or refactoring Rust code."
+    },
+    {
+      "name": "rust-async",
+      "source": "skills/rust-async",
+      "description": "Async Rust and Tokio patterns for concurrent applications and libraries. Covers runtime configuration, offloading blocking work, lock safety across await points, JoinSet, select! cancel safety, CancellationToken shutdown, Tokio channels, streams, and native async traits. Use when writing, reviewing, or debugging async Rust or Tokio code."
+    },
+    {
+      "name": "rust-performance",
+      "source": "skills/rust-performance",
+      "description": "Profile and optimize Rust code on Rust 1.100 and Edition 2024. Covers flamegraphs, dhat heap profiling, Criterion benchmarks, iterator fusion, allocation reuse, specialized containers and arenas, bounds-check elimination, cache layout, SIMD, inlining, branch hints, and LTO/PGO build tuning. Use when Rust code is slow, allocates heavily, or needs profiling and optimization."
+    },
+    {
+      "name": "rust-project-setup",
+      "source": "skills/rust-project-setup",
+      "description": "Standard Cargo.toml profiles, workspace structure, Clippy lints, rustfmt configuration, naming conventions, and crates.io metadata for Rust Edition 2024 projects. Use when creating a new Rust crate or workspace, configuring Cargo.toml, setting up Clippy lints, or preparing a crate for release."
     },
     {
       "name": "rust-pyo3",
       "source": "skills/rust-pyo3",
       "description": "Build Python extension modules from Rust with PyO3 0.30 and maturin 1.16. Covers project layout with uv, declarative modules, functions, exceptions and panics, classes, async with pyo3-async-runtimes, async iterators for streaming, calling Python callbacks from Rust threads, detaching from the interpreter, free-threaded Python, abi3/abi3t/cp314t wheels, stub generation, and CI. Use when writing, reviewing, or building a PyO3 crate, its pyproject.toml or Cargo.toml, or its wheel pipeline."
+    },
+    {
+      "name": "rust-testing",
+      "source": "skills/rust-testing",
+      "description": "Write and organize Rust unit, integration, async, property-based, doc, and Criterion benchmark tests in Edition 2024. Covers module layout, #[tokio::test], panic tests, RAII cleanup, Edition 2024 env-var safety, mockall, proptest, doctests, and benchmark baselines. Use when writing, reviewing, or debugging Rust tests or benchmarks."
     }
   ]
 }
