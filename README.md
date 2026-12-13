@@ -8,6 +8,7 @@ agent skills for code conventions, docs, language-specific workflows.
 |---|---|
 | [docs-writing](skills/docs-writing/SKILL.md) | Docstrings, comments, READMEs, CHANGELOGs |
 | [git-conventions](skills/git-conventions/SKILL.md) | Commits, PRs, branch names |
+| [python-anti-patterns](skills/python-anti-patterns/SKILL.md) | Runtime traps, naming, errors, logging, security, design |
 | [python-async-patterns](skills/python-async-patterns/SKILL.md) | Concurrency, timeouts, cancellation, queues, async testing |
 | [python-performance-optimization](skills/python-performance-optimization/SKILL.md) | Benchmarking, profiling, containers, NumPy, parallelism, I/O |
 | [python-testing-patterns](skills/python-testing-patterns/SKILL.md) | Pytest layouts, fixtures, mocking, Hypothesis, CI |
