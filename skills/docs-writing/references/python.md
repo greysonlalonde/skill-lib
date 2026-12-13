@@ -1,6 +1,6 @@
-# Python docstrings
+# Python docstrings and comments
 
-Use strict Google style for Python docstrings, following the [Google Python Style Guide, section 3.8](https://google.github.io/styleguide/pyguide.html#38-comments-and-docstrings).
+Use strict Google style for Python docstrings and comments, following the [Google Python Style Guide, section 3.8](https://google.github.io/styleguide/pyguide.html#38-comments-and-docstrings).
 
 ## Format
 
@@ -153,3 +153,15 @@ Omit docstrings on `@override` methods unless they change the base contract. Do 
 ## Tests
 
 Omit docstrings on test modules and test functions unless they state non-obvious context, such as regenerating fixtures. Disable `D` rules under `tests/`.
+
+## Inline comments
+
+- Explain why code exists rather than restating what it does.
+- Place comments on their own line above the code, or after two spaces for short trailing comments.
+- Write complete sentences starting with a capital letter and ending with a period, wrapped at 80 characters.
+
+```python
+# The provider counts a request against the limit even when it fails.
+remaining -= 1
+```
+
