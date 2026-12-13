@@ -45,7 +45,7 @@
     {
       "name": "python-type-safety",
       "source": "skills/python-type-safety",
-      "description": "Static typing for Python, from everyday annotations to library-grade APIs. Covers PEP 695 generics, Protocols, ParamSpec and Concatenate for signature-preserving decorators, @overload, TypeIs and TypeGuard narrowing, TypedDict and Unpack for typed **kwargs, discriminated unions with exhaustiveness checks, variance, Self, type tests with assert_type, ty suppressions, and .pyi stubs for native PyO3 and maturin modules. Use when adding or reviewing type annotations, designing public Python APIs, typing decorators or higher-order helpers, defining structural interfaces, fixing type checker errors, or writing stubs."
+      "description": "Static typing for Python, from everyday annotations to library-grade APIs. Covers PEP 695 generics, Protocols, ParamSpec and Concatenate for signature-preserving decorators, @overload, TypeIs and TypeGuard narrowing, TypedDict and Unpack for typed **kwargs, discriminated unions with exhaustiveness checks, variance, Self, and type tests with assert_type. Use when adding or reviewing type annotations, designing public Python APIs, typing decorators or higher-order helpers, defining structural interfaces, or fixing type checker errors."
     },
     {
       "name": "rust",

@@ -1,6 +1,6 @@
-# Decorators and async helpers
+# Decorators
 
-Preserve callable signatures in decorators with `ParamSpec` and `Concatenate`, support both sync and async functions with overloaded protocols, and write typed async helpers.
+Preserve callable signatures in decorators with `ParamSpec` and `Concatenate`, and support both sync and async functions with overloaded protocols.
 
 ## Signature-preserving decorators
 
@@ -142,36 +142,4 @@ async def main() -> None:
     print(total, body)
 ```
 
-`Any` appears only inside the private implementation and in `Coroutine[Any, Any, R]` for unused send and yield types, keeping public caller signatures exact.
-
-## Async helpers
-
-Accept `Awaitable[T]` in parameters so callers can pass coroutines, tasks, or futures, and return concrete types.
-
-```python
-import asyncio
-from collections.abc import Awaitable, Callable, Iterable
-
-
-async def gather_limited[T](aws: Iterable[Awaitable[T]], limit: int) -> list[T]:
-    sem = asyncio.Semaphore(limit)
-
-    async def run(aw: Awaitable[T]) -> T:
-        async with sem:
-            return await aw
-
-    return list(await asyncio.gather(*(run(aw) for aw in aws)))
-
-
-async def with_timeout[T](aw: Awaitable[T], seconds: float, default: T) -> T:
-    try:
-        return await asyncio.wait_for(aw, seconds)
-    except TimeoutError:
-        return default
-
-
-async def amap[T, U](fn: Callable[[T], Awaitable[U]], xs: Iterable[T], limit: int = 8) -> list[U]:
-    return await gather_limited((fn(x) for x in xs), limit)
-```
-
-Heterogeneous gather returning `tuple[int, str]` from differently typed awaitables cannot be typed generically for N arguments because Python typing cannot map over `TypeVarTuple`. Typeshed types `asyncio.gather` with fixed-arity overloads; write fixed-arity overloads when needed, or have callers use `asyncio.gather` directly.
+`Any` appears only inside the private implementation and in `Coroutine[Any, Any, R]` for unused send and yield types, keeping public caller signatures exact. For generic async helpers, accept `Awaitable[T]` in parameters so callers can pass coroutines, tasks, or futures, and return concrete collections.

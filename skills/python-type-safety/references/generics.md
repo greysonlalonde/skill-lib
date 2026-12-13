@@ -2,8 +2,6 @@
 
 Write generic functions, classes, and type aliases with PEP 695 syntax, manage variance, support Python 3.11, and use `TypeVarTuple`, `type[T]`, and `TypeForm`.
 
-Lines annotated with `# ty: ignore[rule]` demonstrate code that `ty` rejects.
-
 ## PEP 695 generics
 
 ```python
@@ -195,7 +193,7 @@ cache: Cache = create(Cache)
 ```
 
 - `type[T]` accepts a class object and returns an instance of that class.
-- The bound class `__init__` defines the checked constructor contract. Subclasses adding required constructor parameters fail at runtime without static errors; prefer `Callable[[], T]` when construction signatures vary.
+- The bound class `__init__` defines the checked constructor contract, so subclasses adding required constructor parameters fail at runtime without static errors.
 
 ## `TypeForm`
 
