@@ -171,7 +171,7 @@ both: tuple[int, str] = pair_up(1, "a")
 ```
 
 - `*Ts` represents an arbitrary sequence of types, preserving positional types in tuples and `*args`.
-- Use `ParamSpec` rather than `*Ts` to forward callable arguments. `ParamSpec` preserves keyword arguments, and `ty` 1.3.0 does not cross-check `fn: Callable[[*Ts], R]` against `*args: *Ts`.
+- Use `ParamSpec` rather than `*Ts` to forward callable arguments. `ParamSpec` preserves keyword arguments, and `ty` 1.4 does not cross-check `fn: Callable[[*Ts], R]` against `*args: *Ts`.
 - Python typing cannot map a type constructor over a `TypeVarTuple`. Expressing a tuple of `Awaitable[T]` values requires fixed-arity overloads.
 
 ## `type[T]`

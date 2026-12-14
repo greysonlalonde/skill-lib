@@ -270,7 +270,7 @@ def generate(prompt: str, **opts: Unpack[GenerateOptions]) -> str:
     return f"{prompt} (t={temperature})"
 ```
 
-Callers get autocompletion and static errors on wrongly typed options, and functions can forward `**opts` to other `Unpack[GenerateOptions]` functions. `ty` 1.3.0 does not report misspelled option keys, whereas mypy and pyright do.
+Callers get autocompletion and static errors on wrongly typed options, and functions can forward `**opts` to other `Unpack[GenerateOptions]` functions. `ty` 1.4 does not report misspelled option keys, whereas mypy and pyright do.
 
 ## `TypedDict`: `ReadOnly`, `closed`, and `extra_items`
 

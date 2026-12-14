@@ -101,7 +101,12 @@ class Token:
 Place `assert_type` assertions in the test suite and run the type checker over tests in CI:
 
 ```python
+from collections.abc import Iterable
 from typing import assert_type
+
+
+def first[T](xs: Iterable[T]) -> T | None:
+    return next(iter(xs), None)
 
 
 def test_first_preserves_type() -> None:
