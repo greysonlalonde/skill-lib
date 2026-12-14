@@ -32,7 +32,6 @@ assert discount(10) == 0.0
 ```
 
 - Fetch data at the edge, compute decisions in pure functions, and persist results at the edge so business rules test cleanly without a database.
-- Inject connections and clients as arguments instead of reading module globals.
 
 ## Storage models in public interfaces
 
