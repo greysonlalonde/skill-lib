@@ -33,7 +33,7 @@ trusted-publishing = true
 ## Package contents
 
 - Wheels include the compiled extension and non-ignored files under `python-source`.
-- Sdists include `cargo package` files, `pyproject.toml`, and Python sources not excluded by `.gitignore`—whether tracked or untracked.
+- Sdists include `cargo package` files, `pyproject.toml`, and Python sources not excluded by `.gitignore`, whether tracked or untracked.
 - **Ignore `__pycache__/`, `*.so`, `*.pyd`, `dist/`, and `target/` in `.gitignore`** so caches and stale builds do not ship.
 - Track `Cargo.toml` in git before building sdists in new repositories so `.gitignore` rules apply.
 - Inspect artifacts before publishing:
@@ -87,7 +87,7 @@ PyPI accepts Linux wheels only with `manylinux` or `musllinux` tags indicating t
 - Use `PyO3/maturin-action@v1` with `manylinux: auto` or an explicit version such as `2_28`.
 - Target `manylinux2014` as Rust's oldest supported glibc baseline and `musllinux_1_2` for musl.
 - Pass `--compatibility pypi` to fail builds that produce tags PyPI rejects.
-- Install `maturin[patchelf]` when `--auditwheel repair`—the default—bundles linked shared libraries into wheels.
+- Install `maturin[patchelf]` when `--auditwheel repair`, the default, bundles linked shared libraries into wheels.
 
 ```bash
 docker run --rm -v "$(pwd)":/io ghcr.io/pyo3/maturin build --release

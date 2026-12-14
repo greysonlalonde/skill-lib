@@ -136,7 +136,7 @@ def test_duplicate_email_is_rejected(session: Session) -> None:
 
 ## Parallel runs
 
-Under `pytest-xdist`, separate worker processes share one database unless tests stay strictly inside rolled-back transactions. Give workers isolated databases via the `worker_id` fixture—`gw0`, `gw1`, or `master` under `-n 0`—when tests perform real commits:
+Under `pytest-xdist`, separate worker processes share one database unless tests stay strictly inside rolled-back transactions. Give workers isolated databases via the `worker_id` fixture, which yields `gw0`, `gw1`, or `master` under `-n 0`, when tests perform real commits:
 
 ```python
 import pytest

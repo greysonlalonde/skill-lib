@@ -4,7 +4,7 @@ Structure unit tests clearly and assert values, exceptions, exception groups, an
 
 ## Test structure
 
-Arrange inputs, act once, and assert one behavior so failures point to a single cause. Name tests for behavior—such as `test_total_adds_tax`, not `test_total_2`.
+Arrange inputs, act once, and assert one behavior so failures point to a single cause. Name tests for behavior, such as `test_total_adds_tax`, not `test_total_2`.
 
 ```python
 from dataclasses import dataclass
@@ -90,7 +90,7 @@ def test_group_holds_value_error() -> None:
         raise ExceptionGroup("failed", [ValueError("bad input")])
 ```
 
-- Always pass `match` to `pytest.raises` and `pytest.warns` so unrelated errors of the same type do not pass silently.
+- Pass `match` to `pytest.raises` and `pytest.warns` so unrelated errors of the same type do not pass silently.
 - Escape literal `.`, `(`, or `[` characters in `match` patterns with `re.escape`, because `match` runs a regex search.
 - Place only the single raising call inside `with pytest.raises(...)`; subsequent lines inside the block never execute.
 - Use `pytest.RaisesGroup` to match `ExceptionGroup` instances, such as those raised by `asyncio.TaskGroup`.

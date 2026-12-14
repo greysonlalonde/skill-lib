@@ -151,7 +151,7 @@ def test_divmod_rebuilds_number(a: int, b: int) -> None:
 
 ## Pinned examples
 
-Pin regression inputs with `@example` so past failures always execute, and add `.hypothesis/` to `.gitignore`.
+Pin regression inputs with `@example` so past failures execute on subsequent runs, and add `.hypothesis/` to `.gitignore`.
 
 ```python
 from hypothesis import example, given, strategies as st

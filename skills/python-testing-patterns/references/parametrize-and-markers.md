@@ -32,7 +32,7 @@ def test_small_years_are_not_leap(year: int) -> None:
 ```
 
 - Pass argument names as a tuple of strings and cases as a list or tuple; pytest 9.1 deprecates generators and one-shot iterables.
-- Pass `ids`, `indirect`, and `scope` as keyword arguments—enforced since pytest 9.2.
+- Pass `ids`, `indirect`, and `scope` as keyword arguments, enforced since pytest 9.2.
 - Assign explicit `id` labels so failure reports stay readable instead of falling back to `title0` and `title1`; with `strict = true`, duplicate IDs fail collection.
 
 ## Marks on single cases
@@ -121,7 +121,7 @@ def test_parse_ratio_rejects(text: str, message: str) -> None:
 
 ## Subtests
 
-Use pytest 9's built-in `subtests` fixture—replacing `pytest-subtests`—when cases are discovered at runtime, such as files in a directory, so failures report independently without aborting remaining iterations.
+Use pytest 9's built-in `subtests` fixture instead of `pytest-subtests` when cases are discovered at runtime, such as files in a directory, so failures report independently without aborting remaining iterations.
 
 ```python
 from pathlib import Path
@@ -140,11 +140,11 @@ def test_config_files_end_with_newline(
             assert path.read_text(encoding="utf-8").endswith("\n")
 ```
 
-Note that pytest marks subtests experimental and its report format may evolve.
+Pytest marks subtests experimental and its report format may evolve.
 
 ## `skip` and `skipif`
 
-Always provide a `reason` and inspect skipped tests with `uv run pytest -rs`.
+Provide a `reason` and inspect skipped tests with `uv run pytest -rs`.
 
 ```python
 import shutil
@@ -186,7 +186,7 @@ def test_mean_of_empty_list() -> None:
     assert sum(values) / len(values) == 0
 ```
 
-- Set `strict=True`—or `strict = true` globally—so passing tests fail and prompt removing stale `xfail` markers.
+- Set `strict=True`, or `strict = true` globally, so passing tests fail and prompt removing stale `xfail` markers.
 - Pass `raises` to restrict expected failures to one exception type.
 - Never mask flaky tests with `xfail`.
 

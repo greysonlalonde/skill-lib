@@ -45,7 +45,7 @@ assert times[0] > 3 * times[1]
 
 ## Eliminate N+1 queries
 
-Avoid querying inside loops over prior query results—100 parent rows trigger 101 round trips.
+Avoid querying inside loops over prior query results, where 100 parent rows trigger 101 round trips.
 
 ```python
 import sqlite3
@@ -118,7 +118,7 @@ assert after == "SEARCH users USING INDEX idx_users_email (email=?)"
 ## Fetch less data
 
 - Select required columns rather than `SELECT *`, and push filtering, sorting, and aggregation into SQL.
-- Paginate with keyset filters—`WHERE id > ? ORDER BY id LIMIT 100`—instead of large `OFFSET` clauses that scan skipped rows.
+- Paginate with keyset filters such as `WHERE id > ? ORDER BY id LIMIT 100` instead of large `OFFSET` clauses that scan skipped rows.
 - Iterate over cursors or call `fetchmany(1000)` on large result sets instead of `fetchall()`.
 
 ## Reuse connections
@@ -144,5 +144,5 @@ assert count == 1000
 
 - Iterate directly over text file handles to stream line by line, and read binary streams in 1 MiB chunks via `while chunk := handle.read(1 << 20):`.
 - Batch small writes with `writelines` or `join`, avoiding per-line `write` and `flush` syscalls.
-- Use `orjson` for hot JSON serialization—measured 5x faster at writing and ~2x faster at reading than `json`—and Parquet for large tabular datasets.
+- Use `orjson` for hot JSON serialization, which measured 5x faster at writing and ~2x faster at reading than `json`, and use Parquet for large tabular datasets.
 - Compress payloads only when network transfer outweighs CPU compression cost.

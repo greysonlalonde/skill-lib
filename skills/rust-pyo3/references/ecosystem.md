@@ -84,7 +84,7 @@ fn log_hello() {
 ```
 
 - Forward `log` crate records to Python `logging` with `pyo3_log::init()`, letting Python control levels, formatting, and handlers.
-- **Logger names use dotted Rust module paths**—such as `_native._native`—rather than the Python package name. Configure that logger name in Python or pass `target: "my_pkg"` in log macros.
+- **Logger names use dotted Rust module paths**, such as `_native._native`, rather than the Python package name. Configure that logger name in Python or pass `target: "my_pkg"` in log macros.
 - Configure Python logging before the first Rust log call because `pyo3-log` caches logger levels.
 - Keep logging out of detached hot loops because log calls attach to the interpreter.
 - Use `pyo3-pylogger` for the reverse direction, forwarding Python log records to Rust.

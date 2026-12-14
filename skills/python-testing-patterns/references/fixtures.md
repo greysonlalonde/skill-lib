@@ -68,7 +68,7 @@ def test_server_started_once(server: dict[str, bool]) -> None:
 ```
 
 - Default to `function` scope unless setup is expensive, because wider scopes share state across tests.
-- Never request a narrower fixture from a wider one; requesting `tmp_path` from a `session` fixture raises `ScopeMismatch`—use `tmp_path_factory` instead.
+- Never request a narrower fixture from a wider one; requesting `tmp_path` from a `session` fixture raises `ScopeMismatch`. Use `tmp_path_factory` instead.
 - Under `pytest-xdist`, `session` fixtures run once per worker process rather than once per suite.
 - Never mutate values returned by wide-scoped fixtures inside tests.
 
@@ -309,7 +309,7 @@ def test_logs_greeting(caplog: pytest.LogCaptureFixture) -> None:
     assert caplog.record_tuples == [("orders", logging.WARNING, "greeted ada")]
 ```
 
-Note that `caplog` captures only records propagating to the root logger; loggers with `propagate = False` hide records from it.
+`caplog` captures only records propagating to the root logger; loggers with `propagate = False` hide records from it.
 
 ## Fixtures in test classes
 

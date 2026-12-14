@@ -122,5 +122,5 @@ assert elapsed < 0.5
 
 - **Startup:** Pools take milliseconds to initialize, making serial loops faster on tiny jobs.
 - **Serialization:** Avoid pickling huge objects to workers; pass file paths or index ranges so workers load their own slices.
-- **Amdahl's law:** Serial bottlenecks cap speedup—with 20% serial work, four workers cap at 2.5x and infinite workers cap at 5x.
+- **Amdahl's law:** Serial bottlenecks cap speedup; with 20% serial work, four workers cap at 2.5x and infinite workers cap at 5x.
 - **Memory and core limits:** Size CPU pools using `os.process_cpu_count()`; oversubscribing cores or nesting pools around multi-threaded BLAS degrades throughput.

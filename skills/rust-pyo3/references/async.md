@@ -68,7 +68,7 @@ To pass the loop and context explicitly, construct `TaskLocals::with_running_loo
 Cancelling a Python task drops the Rust future at its next `.await`.
 
 - Place cleanup in `Drop`, because code after the `.await` will not execute.
-- Insert `.await` checkpoints—such as `tokio::task::yield_now().await`—inside long loops so tasks remain cancellable.
+- Insert `.await` checkpoints, such as `tokio::task::yield_now().await`, inside long loops so tasks remain cancellable.
 - Abort detached `tokio::spawn` subtasks from a `Drop` guard when cancellation must stop them.
 
 ## Streaming with async iterators

@@ -157,9 +157,9 @@ assert not hasattr(slim, "__dict__")
 assert slim_bytes * 3 < plain_bytes
 ```
 
-- Add `slots=True` on dataclasses instantiated by the millions to drop per-instance `__dict__` overhead—48 bytes vs. 336 bytes for two fields on Python 3.15.
+- Add `slots=True` on dataclasses instantiated by the millions to drop per-instance `__dict__` overhead, cutting two-field instances from 336 bytes to 48 bytes on Python 3.15.
 - Note slotted instances forbid dynamic attributes and do not support `functools.cached_property`.
-- Store millions of homogeneous numbers in NumPy arrays or `array.array`—8 bytes per float with zero per-item Python object overhead.
+- Store millions of homogeneous numbers in NumPy arrays or `array.array` for 8 bytes per float with zero per-item Python object overhead.
 
 ## Bounded and weak caches
 

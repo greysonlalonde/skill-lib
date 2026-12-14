@@ -281,7 +281,7 @@ fn append_twice(list: &Bound<'_, PyList>, item: &Bound<'_, PyAny>) -> PyResult<(
 }
 ```
 
-- On free-threaded Python, wrap multi-step Python object mutations in `with_critical_section`—or `with_critical_section2` for two objects—to hold per-object locks across the closure.
+- On free-threaded Python, wrap multi-step Python object mutations in `with_critical_section`, or `with_critical_section2` for two objects, to hold per-object locks across the closure.
 - Callbacks into the Python interpreter inside a critical section can temporarily release the lock.
 - On GIL builds, critical-section helpers are no-ops.
 - Guard Rust state with `Mutex` or atomics rather than critical sections.
