@@ -34,7 +34,7 @@ debug = true
 opt-level = 3  # Optimize dependencies in dev builds
 ```
 
-Do not set `panic = "abort"` in libraries loaded by another runtime, such as PyO3, napi-rs, or C callers, because aborting prevents `catch_unwind` from catching panics and terminates the host process.
+Do not set `panic = "abort"` in libraries loaded by another runtime, such as PyO3, napi-rs, or C callers, because aborting prevents `catch_unwind` from catching panics and terminates the host process. Set `rust-version` to match the newest standard library APIs used so `clippy::incompatible_msrv` passes under `-D warnings`.
 
 ## Project and workspace structure
 
