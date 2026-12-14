@@ -37,7 +37,7 @@ These are conventions, design patterns, and engineering idioms I find most langu
 
 ## Install
 
-Add `greysonlalonde/skill-lib` as a plugin marketplace in claude code or cursor
+Add `greysonlalonde/skill-lib` as a plugin marketplace in claude code, cursor, or codex
 
 ## Development
 
