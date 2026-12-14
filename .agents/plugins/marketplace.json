@@ -1,0 +1,20 @@
+{
+  "name": "skill-lib",
+  "interface": {
+    "displayName": "skill-lib"
+  },
+  "plugins": [
+    {
+      "name": "skill-lib",
+      "source": {
+        "source": "local",
+        "path": "./"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    }
+  ]
+}
