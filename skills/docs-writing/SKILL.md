@@ -3,7 +3,7 @@ name: docs-writing
 description: Writing rules and format references for documentation in any language. Covers docstrings, doc comments, READMEs, guides, and CHANGELOGs, with format references for Python strict Google style, Rust rustdoc, TypeScript TSDoc, JavaScript JSDoc, Go doc comments, and README and CHANGELOG structure. Enforces plain-language minimalist prose, direct imperative instructions, active voice, established technical terminology, complete sentences, zero parentheses in prose, no pragmatic adverbs or filler quantifiers, no internal references, and no implementation details in user documents. Use whenever writing, editing, or reviewing docstrings, doc comments, READMEs, guides, or CHANGELOGs.
 ---
 
-# Docs Writing
+# Docs writing
 
 Apply these rules to docstrings, doc comments, READMEs, guides, and CHANGELOGs in any language.
 
@@ -17,7 +17,7 @@ Apply these rules to docstrings, doc comments, READMEs, guides, and CHANGELOGs i
 - Prefer active voice and direct phrasing.
 - Prefer established technical terminology over colloquialisms and metaphors: write "the function returns", not "the function hands back".
 - Achieve brevity through precise word choice, not grammatical compression. Keep subjects and verbs in prose, and use article elision only in short summaries and labels.
-- Omit pragmatic adverbs—such as "already", "still", "too", "just", and "simply"—along with circumlocution, redundancy, and unnecessary qualifiers.
+- Omit pragmatic adverbs such as "already", "still", "too", "just", and "simply", along with circumlocution, redundancy, and unnecessary qualifiers.
 
 **Content**
 

@@ -12,7 +12,7 @@ Use only these sections:
 | Classes | `Attributes:` |
 | Modules | No sections; an optional `Typical usage example:` paragraph is allowed. |
 
-Do not use Napoleon extensions—`Example:`, `Examples:`, `Note:`, `Notes:`, `Warning:`, `See Also:`, `Todo:`, `Keyword Args:`, `Other Parameters:`, `References:`—or aliases such as `Arguments:`, `Parameters:`, and `Return:`. Place that content in the description.
+Do not use Napoleon extensions such as `Example:`, `Examples:`, `Note:`, `Notes:`, `Warning:`, `See Also:`, `Todo:`, `Keyword Args:`, `Other Parameters:`, and `References:`, or aliases such as `Arguments:`, `Parameters:`, and `Return:`. Place that content in the description.
 
 - Enclose docstrings in `"""` quotes.
 - Limit summaries to one line of at most 80 characters ending with `.`, `?`, or `!`. Place a blank line after summaries when docstrings continue.

@@ -35,7 +35,7 @@ exclude_also = [
 - Set `source` so unimported modules count toward coverage.
 - Use `exclude_also` rather than `exclude_lines`, which overrides defaults and drops `# pragma: no cover`.
 - Mark unreachable lines with `# pragma: no cover`.
-- Treat uncovered lines as untested and covered lines as unproven—coverage measures execution, not assertion quality. Set `fail_under` slightly below current coverage to catch regressions rather than writing tests to pad numbers.
+- Treat uncovered lines as untested and covered lines as unproven because coverage measures execution, not assertion quality. Set `fail_under` slightly below current coverage to catch regressions rather than writing tests to pad numbers.
 
 ## Parallel runs with `pytest-xdist`
 

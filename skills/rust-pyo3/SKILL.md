@@ -35,7 +35,7 @@ Replace removed or deprecated PyO3 APIs with these current equivalents:
 - Use declarative `#[pymodule] mod` syntax, keep the native module private as `_native`, and re-export `create_exception!` types explicitly with `#[pymodule_export]`.
 - Never set `panic = "abort"` because Rust panics kill the Python interpreter; return `PyResult<T>` instead of panicking on expected failures.
 - Prefer `#[pyclass(frozen)]` with `Mutex` or atomics for mutable state, and implement `__traverse__` and `__clear__` on classes storing `Py<...>`.
-- Wrap blocking work—joins, locks, I/O, and long CPU loops—in `py.detach`, use `lock_py_attached(py)` when calling Python under a `std::sync::Mutex`, and use `PyOnceLock` instead of `OnceLock`.
+- Wrap blocking work such as joins, locks, I/O, and long CPU loops in `py.detach`, use `lock_py_attached(py)` when calling Python under a `std::sync::Mutex`, and use `PyOnceLock` instead of `OnceLock`.
 - Prefer `pyo3_async_runtimes::tokio::future_into_py` over `experimental-async` native `async fn`, and call it inside a running asyncio event loop.
 - Treat generated `.pyi` stubs as drafts; add missing imports and re-exported exceptions manually, and verify with `ty check` and `mypy.stubtest`.
 

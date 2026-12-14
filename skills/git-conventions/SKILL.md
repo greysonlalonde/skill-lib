@@ -3,7 +3,7 @@ name: git-conventions
 description: Git conventions for branches, commit messages, and pull request titles. Covers branch naming and lifecycle, Conventional Commits 1.0.0 types and version bumps, scopes, breaking changes, lowercase subjects of at most 72 characters, imperative mood, bodies, footers, and checking messages with commitizen. Use whenever creating or naming a branch, writing, editing, or reviewing a commit message or pull request title, or choosing a commit type.
 ---
 
-# Git Conventions
+# Git conventions
 
 Apply these conventions unless a repository documents its own.
 

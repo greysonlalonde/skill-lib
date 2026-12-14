@@ -3,7 +3,7 @@ name: python-performance-optimization
 description: Profile and optimize Python code on Python 3.11 to 3.15. Covers timing and benchmarking, CPU profiling with cProfile, Python 3.15 profiling.sampling, py-spy and line_profiler, memory profiling with tracemalloc and memray, container and caching choices, NumPy, processes, subinterpreters, free-threaded Python, and database and file I/O. Use when Python code is slow, consumes excessive memory, or needs benchmarks, and before making any change for speed.
 ---
 
-# Python Performance Optimization
+# Python performance optimization
 
 Profile Python code before optimizing, then target measured bottlenecks. Speed ratios in this skill reflect measurements on Python 3.11, 3.13, and 3.15.
 

@@ -111,14 +111,14 @@ def normalize(name: str) -> str:
     return name.strip().lower()
 ```
 
-- Cache only pure functions with hashable arguments—pass tuples rather than lists.
+- Cache only pure functions with hashable arguments; pass tuples rather than lists.
 - Use `lru_cache(maxsize=N)` when inputs are unbounded because `cache` never evicts.
 - Avoid `cache` and `lru_cache` on methods, where they pin instances in memory; use `functools.cached_property` for per-instance derived values.
 - Define staleness and eviction rules before adding caches.
 
 ## C built-ins
 
-Delegate tight loops to C implementations—`sum`, `min`, `max`, `any`, `all`, `sorted`, `str.join`, `dict.update`, and `Counter.most_common`:
+Delegate tight loops to C implementations such as `sum`, `min`, `max`, `any`, `all`, `sorted`, `str.join`, `dict.update`, and `Counter.most_common`:
 
 ```python
 values = list(range(10_000))
@@ -158,7 +158,7 @@ numpy_time = min(timeit.repeat(numpy_dot, number=5, repeat=3))
 assert python_time > 5 * numpy_time
 ```
 
-- Use vectorized whole-array operations—`a * b`, `a[a > 0]`, `a.sum()`—which measured 85x faster on a 200,000-element dot product; Python `for` loops over NumPy arrays measured 2.7x slower than over lists.
+- Use vectorized whole-array operations such as `a * b`, `a[a > 0]`, and `a.sum()`, which measured 85x faster on a 200,000-element dot product; Python `for` loops over NumPy arrays measured 2.7x slower than over lists.
 - Keep data in NumPy arrays across pipeline stages to avoid repeated conversion overhead.
 - For tiny arrays around 100 items, built-in `sum` on Python lists beats `ndarray.sum`.
 
@@ -200,7 +200,7 @@ attribute = min(timeit.repeat(lambda: build_attribute(20_000), number=1, repeat=
 assert attribute > 5 * local
 ```
 
-- Repeated `+=` on attributes, globals, or shared references is quadratic—130x slower at 50,000 appends and 430x slower at 200,000 appends.
+- Repeated `+=` on attributes, globals, or shared references is quadratic, measuring 130x slower at 50,000 appends and 430x slower at 200,000 appends.
 - Do not rely on CPython's unshared-local in-place `+=` optimization; `join` remains 1.5x to 1.8x faster.
 - Use f-strings for a few interpolated values and `join` for collections.
 

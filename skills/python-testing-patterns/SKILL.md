@@ -3,7 +3,7 @@ name: python-testing-patterns
 description: Write and run Python tests with pytest 9 on Python 3.13 to 3.15. Covers test layout and naming, assertions, exception and warning checks, fixtures, parametrization, subtests, markers, mocking with unittest.mock, fakes, frozen time, HTTP mocking with respx and pytest-httpx, property-based tests with Hypothesis, SQLAlchemy transaction isolation, coverage, pytest-xdist, and CI. Use when writing, reviewing, or debugging Python tests, setting up a test suite, or fixing slow or flaky tests.
 ---
 
-# Python Testing Patterns
+# Python testing patterns
 
 Write isolated, deterministic Python tests with pytest 9.2 on Python 3.13 to 3.15.
 
@@ -52,7 +52,7 @@ Pass `-n 0` with `--pdb` or `-s`, because xdist workers do not own the terminal.
 
 - Test behavior through public interfaces; reading private attributes breaks on refactoring.
 - Cover error paths, empty inputs, and boundary values alongside normal cases.
-- Replace only external boundaries—network, clock, randomness, and external services—and use real objects for project code.
+- Replace only external boundaries such as network, clock, randomness, and external services, and use real objects for project code.
 - Prefer small fake classes over bare `Mock` instances so interface changes fail type checking.
 - Verify new tests fail when behavior breaks before trusting them.
 - Never call `time.sleep` in tests; control the clock or wait on an event.

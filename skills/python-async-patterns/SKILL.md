@@ -3,7 +3,7 @@ name: python-async-patterns
 description: Python asyncio and async/await patterns for concurrent programs on Python 3.11 to 3.15. Covers TaskGroup, gather, timeouts, cancellation, background tasks, locks, semaphores, rate limits, queues, async context managers and generators, blocking code and threads, HTTP clients, TCP streams, subprocesses, pytest-asyncio, and debugging. Use when writing, reviewing, or debugging async Python code, or when choosing between async, threads, and processes.
 ---
 
-# Async Python Patterns
+# Async Python patterns
 
 Write structured, cancel-safe concurrent Python with `asyncio`. Examples target Python 3.11+ unless marked with a later version.
 

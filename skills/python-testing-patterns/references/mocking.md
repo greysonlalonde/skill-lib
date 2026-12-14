@@ -1,6 +1,6 @@
 # Mocking
 
-Replace external boundaries that tests cannot own—network, clock, randomness, and external services—while keeping real objects for project code.
+Replace external boundaries that tests cannot own, such as network, clock, randomness, and external services, while keeping real objects for project code.
 
 ## Choosing a test double
 
@@ -156,7 +156,7 @@ Assert return values and state changes first, and call expectations second, to a
 
 ## Patch where names are looked up
 
-Patch names in the module that imports and calls them, not the module where they are defined—for `from myapp.clock import now` inside `myapp/orders.py`, patch `"myapp.orders.now"`.
+Patch names in the module that imports and calls them, not the module where they are defined; for `from myapp.clock import now` inside `myapp/orders.py`, patch `"myapp.orders.now"`.
 
 ```python
 from os import getcwd
@@ -177,7 +177,7 @@ def test_describe_directory() -> None:
     fake.assert_called_once_with()
 ```
 
-- Always pass `autospec=True` to preserve real signatures.
+- Pass `autospec=True` to preserve real signatures.
 - Prefer `with patch(...)` or `monkeypatch.setattr` over stacked `@patch` decorators, which inject arguments in reverse order.
 - Use `patch.object(obj, "name")` for object attributes and `patch.dict(os.environ, {"KEY": "v"})` for scoped dict mutations.
 
@@ -247,7 +247,7 @@ def test_expires_after_an_hour(time_machine: time_machine.TimeMachineFixture) ->
 ```
 
 - Pass `tick=False` to freeze the clock instead of advancing from the target time.
-- Always pass timezone-aware datetimes.
+- Pass timezone-aware datetimes.
 - Prefer `time-machine` over `freezegun`, which scans loaded modules for `datetime` imports and runs slower.
 
 ## HTTP mocking
