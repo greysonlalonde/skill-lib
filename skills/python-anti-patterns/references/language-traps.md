@@ -8,7 +8,7 @@ Avoid subtle Python runtime pitfalls involving truthiness, floating-point math, 
 
 ```python
 def discount_bad(price: float, percent: float | None = None) -> float:
-    if not percent:  # ty: ignore[truthiness-test-of-none-union]
+    if not percent:
         percent = 10
     return price * (1 - percent / 100)
 
@@ -25,7 +25,6 @@ assert discount(100, 0) == 100
 
 - Test `is None` when `None` represents an omitted value; `value or default` has the same bug.
 - Compare against `None` with `is`, because `== None` invokes `__eq__`.
-- `ty` flags the bug above as `truthiness-test-of-none-union` when enabled.
 
 ## Float equality and money
 
@@ -59,7 +58,7 @@ assert naive.tzinfo is None
 assert aware.tzinfo is UTC
 
 try:
-    _ = naive < aware  # ty: ignore[unsupported-operator]
+    _ = naive < aware
 except TypeError as error:
     assert "offset-naive and offset-aware" in str(error)
 ```
@@ -67,7 +66,6 @@ except TypeError as error:
 - Call `datetime.now(UTC)`. Store and compare timestamps in UTC, converting to local time only for display.
 - Avoid `datetime.utcnow()` and `datetime.utcfromtimestamp()`, deprecated since Python 3.12 because they return naive datetimes.
 - Parse ISO timestamps with explicit offsets, such as `datetime.fromisoformat("2026-12-09T10:00:00+00:00")`.
-- `ty` tracks timezone awareness and reports naive-vs-aware comparisons as `unsupported-operator`.
 
 ## Mutating collections while iterating
 

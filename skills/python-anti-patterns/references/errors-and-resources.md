@@ -227,7 +227,7 @@ def charge(user: str, amount: int) -> bool:
 
 records: list[logging.LogRecord] = []
 handler = logging.Handler()
-handler.emit = records.append  # ty: ignore[invalid-assignment]
+handler.emit = records.append
 logger.addHandler(handler)
 
 charge_bad("ada", 5)
@@ -241,7 +241,7 @@ assert records[1].args == ("ada", 5)
 - Use `logger.exception(...)` inside `except` blocks to capture tracebacks; `logger.error(str(e))` drops them.
 - Pass log parameters lazily as `%s` arguments rather than f-strings so disabled levels skip formatting and log aggregators group messages cleanly.
 - Standard `logging` rejects arbitrary keyword arguments such as `logger.info("x", user=user)` with `TypeError`; pass `extra={"user": user}` for stdlib logging, reserving keyword arguments for `structlog`.
-- Never log secrets, tokens, or raw request bodies.
+- Never log raw request bodies or sensitive payloads.
 - Either log an error or raise it, never both, to avoid duplicate logs at multiple layers.
 - Libraries should fetch loggers with `logging.getLogger(__name__)` without configuring handlers.
 

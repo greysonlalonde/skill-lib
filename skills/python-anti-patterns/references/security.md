@@ -145,7 +145,7 @@ assert "from-the-environment" not in repr(settings)
 
 ## TLS verification and HTTP timeouts
 
-- Set explicit timeouts on sync HTTP requests: `requests` has no default timeout and can hang indefinitely, whereas `httpx` defaults to 5 seconds.
+- Set explicit timeouts on sync HTTP requests: `requests` has no default timeout and can hang indefinitely.
 - Never disable certificate checks with `verify=False`. Pass a private certificate authority bundle path such as `verify="/path/to/ca.pem"` instead.
 
 ## Path traversal and temporary files
